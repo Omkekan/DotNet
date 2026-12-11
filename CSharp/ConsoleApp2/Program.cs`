@@ -1,0 +1,106 @@
+namespace ConsoleApp2
+{
+    public class Program
+    {
+        public static void Main()
+        {
+            int rollNo;
+            string? name;
+            float marks1, marks2, marks3;
+
+            Console.Write("Enter your name: ");
+            name = Console.ReadLine();
+
+            Console.Write("Enter your roll number: ");
+            rollNo = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter your marks for subject 1: ");
+            marks1 = Convert.ToSingle(Console.ReadLine());
+
+            Console.Write("Enter your marks for subject 2: ");
+            marks2 = Convert.ToSingle(Console.ReadLine());
+
+            Console.Write("Enter your marks for subject 3: ");
+            marks3 = Convert.ToSingle(Console.ReadLine());
+
+            if (name != null)
+            {
+                var student = new Student(rollNo, name, marks1, marks2, marks3);
+                const string separator = "=============================================";
+
+                Console.WriteLine();
+                Console.WriteLine(separator);
+                Console.WriteLine("              STUDENT DETAILS");
+                Console.WriteLine(separator);
+
+                student.DisplayDetails();
+
+                Console.WriteLine(separator);
+                student.DisplayAverage();
+
+                Console.WriteLine(separator);
+                student.DisplayGrade();
+
+                Console.WriteLine(separator);
+            }
+        }
+    }
+
+    public class Student(
+        int rollNo,
+        string name,
+        float marks1,
+        float marks2,
+        float marks3)
+    {
+        public int RollNo { get; set; } = rollNo;
+        public string Name { get; set; } = name;
+        public float Marks1 { get; set; } = marks1;
+        public float Marks2 { get; set; } = marks2;
+        public float Marks3 { get; set; } = marks3;
+
+        public void DisplayDetails()
+        {
+            Console.WriteLine($"{"Roll No",-12}: {RollNo}");
+            Console.WriteLine($"{"Name",-12}: {Name}");
+            Console.WriteLine($"{"Subject 1",-12}: {Marks1:F2}");
+            Console.WriteLine($"{"Subject 2",-12}: {Marks2:F2}");
+            Console.WriteLine($"{"Subject 3",-12}: {Marks3:F2}");
+        }
+
+        public float CalculateAverage()
+        {
+            return (Marks1 + Marks2 + Marks3) / 3;
+        }
+
+        public string CalculateGrade()
+        {
+            float average = CalculateAverage();
+
+            if (average >= 90)
+                return "A++";
+            else if (average >= 80)
+                return "A";
+            else if (average >= 75)
+                return "B";
+            else if (average >= 70)
+                return "C";
+            else if (average >= 60)
+                return "D";
+            else if (average >= 50)
+                return "E";
+            else
+                return "F";
+        }
+
+        public void DisplayGrade()
+        {
+            Console.WriteLine($"{"Grade",-12}: {CalculateGrade()}");
+        }
+
+        public void DisplayAverage()
+        {
+            Console.WriteLine($"{"Average",-12}: {CalculateAverage():F2}");
+        }
+    }
+}   
